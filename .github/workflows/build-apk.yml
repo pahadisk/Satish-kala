@@ -24,6 +24,7 @@ jobs:
         run: |
           mkdir -p www
           cp index.html www/index.html
+          cp manifest.json www/manifest.json 2>/dev/null || true
           cat << 'EOF' > package.json
           {
             "name": "satish-kala-lounge",
