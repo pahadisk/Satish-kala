@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#060916" />
   <link rel="manifest" href="manifest.json" />
-  <title>Satish Kala</title>
+  <title>Satish Kala Sound Lounge</title>
   <style>
     :root { --bg-a:#060916;--bg-b:#0f1734;--glow-1:rgba(99,102,241,0.42);--glow-2:rgba(34,211,238,0.32);--glow-3:rgba(168,85,247,0.26);--glass:rgba(255,255,255,0.085);--border:rgba(255,255,255,0.32);--specular:rgba(255,255,255,0.78);--accent:#6366f1;--accent-2:#22d3ee;--text:#f8fafc;--muted:rgba(248,250,252,0.72);--dock-radius:34px;--btn-radius:18px;--backdrop-extra:blur(48px) saturate(215%) contrast(1.08); }
     body[data-theme="sunset"]{--bg-a:#18070d;--bg-b:#3a121f;--glow-1:rgba(251,146,60,0.44);--glow-2:rgba(244,63,94,0.34);--accent:#f97316;--accent-2:#fb7185;--dock-radius:44px;--btn-radius:999px;}
@@ -61,7 +61,7 @@
     .dock{width:min(1020px,100%);border-radius:var(--dock-radius);padding:18px 22px;display:flex;flex-direction:column;gap:12px;}
     .dock-main{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;}
     .left-cluster{display:flex;align-items:center;gap:12px;min-width:0;}
-    .title{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.sub{font-size:12px;color:var(--muted);margin-top:3px;}
+    .title{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.sub{font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
     .transport{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
     .thumb-tile{width:78px;height:44px;border-radius:var(--btn-radius);object-fit:cover;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.08);}
     .icon-btn,select{background:rgba(255,255,255,0.11);color:var(--text);border:1px solid rgba(255,255,255,0.25);border-radius:var(--btn-radius);height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;}
@@ -87,8 +87,10 @@
   </style>
 </head>
 <body data-theme="cyber">
-  <div id="yt-hidden-host"><div id="player"></div></div>
+  <audio id="bg-audio" preload="metadata" playsinline></audio>
+  <div id="yt-hidden-host"></div>
   <div class="stage"></div><div class="stage-morph" id="stage-morph"></div><div class="floater-layer" id="floater-layer"></div>
+
   <div class="top-bar">
     <div class="top-slot-left">
       <button class="top-pill-btn liquid" id="theme-btn" type="button" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8z"/></svg><span>Theme</span></button>
@@ -118,14 +120,25 @@
         </div>
       </div>
     </div>
-    <div class="top-slot-center"><div class="top-pill-btn liquid" id="playing-pill"><span class="pulse"></span><span id="status-text">Playing</span></div></div>
+    <div class="top-slot-center"><div class="top-pill-btn liquid" id="playing-pill"><span class="pulse"></span><span id="status-text">Ready</span></div></div>
     <div class="top-slot-right"><button class="top-pill-btn liquid active" id="keep-awake-btn" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg><span>Keep Alive</span></button></div>
   </div>
+
   <div class="queue-drawer liquid" id="queue-drawer"><div class="queue-head"><span class="pop-section-title">Music List</span><button class="close-pop-btn" id="close-queue-btn" type="button">✕</button></div><div class="queue-list" id="queue-list"></div></div>
-  <div class="dock-wrap"><div class="dock liquid"><div class="dock-main"><div class="left-cluster"><button class="icon-btn" id="queue-btn" title="Music List"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></button><div class="meta"><div class="title" id="track-title">Lounge Queue</div><div class="sub" id="track-sub">Playlist Author: Satish kala</div></div></div><div class="transport"><img id="track-thumbnail" class="thumb-tile" alt="Track Thumbnail" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='156' height='88' viewBox='0 0 156 88'><rect width='156' height='88' rx='18' fill='%2312172b'/></svg>" /><button class="icon-btn" id="prev-btn"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button><button class="icon-btn play-btn" id="play-btn"><svg class="ico" id="play-ico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button class="icon-btn" id="next-btn"><svg class="ico" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button><button class="icon-btn" id="refresh-btn"><svg class="ico" viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button></div></div><div class="seek-row"><span id="cur-time">0:00</span><div class="seek-vis-wrap"><canvas id="seek-canvas"></canvas><div class="seek-thumb" id="seek-thumb"></div><input id="seek-bar" type="range" min="0" max="100" value="0" step="1" /></div><span id="dur-time">0:00</span></div><div class="extras-row"><button class="icon-btn active" id="shuffle-btn"><svg class="ico" viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg></button><div class="timer-control" id="timer-control"><svg class="ico" viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6z"/></svg><select id="sleep-select"><option value="0">OFF</option><option value="5">5m</option><option value="10">10m</option><option value="15">15m</option><option value="30">30m</option><option value="60">60m</option></select><span class="timer-text" id="timer-display"></span></div><div class="vol-inline" id="vol-inline"><button class="icon-btn" id="vol-btn"><svg class="ico" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z"/></svg></button><div class="vol-float-box liquid" id="vol-float-box"><input id="volume-bar" type="range" min="0" max="100" value="80" /></div></div></div></div></div>
+
+  <div class="dock-wrap"><div class="dock liquid"><div class="dock-main"><div class="left-cluster"><button class="icon-btn" id="queue-btn" title="Music List"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></button><div class="meta"><div class="title" id="track-title">Satish Kala Lounge</div><div class="sub" id="track-sub">Author: Satish Kala</div></div></div><div class="transport"><img id="track-thumbnail" class="thumb-tile" alt="Track Thumbnail" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='156' height='88' viewBox='0 0 156 88'><rect width='156' height='88' rx='18' fill='%2312172b'/></svg>" /><button class="icon-btn" id="prev-btn"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button><button class="icon-btn play-btn" id="play-btn"><svg class="ico" id="play-ico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button class="icon-btn" id="next-btn"><svg class="ico" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button><button class="icon-btn" id="refresh-btn"><svg class="ico" viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button></div></div><div class="seek-row"><span id="cur-time">0:00</span><div class="seek-vis-wrap"><canvas id="seek-canvas"></canvas><div class="seek-thumb" id="seek-thumb"></div><input id="seek-bar" type="range" min="0" max="100" value="0" step="0.1" /></div><span id="dur-time">0:00</span></div><div class="extras-row"><button class="icon-btn active" id="shuffle-btn"><svg class="ico" viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg></button><div class="timer-control" id="timer-control"><svg class="ico" viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6z"/></svg><select id="sleep-select"><option value="0">OFF</option><option value="5">5m</option><option value="10">10m</option><option value="15">15m</option><option value="30">30m</option><option value="60">60m</option></select><span class="timer-text" id="timer-display"></span></div><div class="vol-inline" id="vol-inline"><button class="icon-btn" id="vol-btn"><svg class="ico" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z"/></svg></button><div class="vol-float-box liquid" id="vol-float-box"><input id="volume-bar" type="range" min="0" max="100" value="80" /></div></div></div></div></div>
+
   <script>
-    const PLAYLIST_ID="PL9TJb_bwDe463V_wrd3VomHlo0HVLDZ9B",THEME_ORDER=["cyber","sunset","emerald","velvet","gold","romantic","aurora","obsidian","coral","glacial"];
-    const THEME_PALETTES={cyber:{a:"#060916",b:"#0f1734",g1:"rgba(99,102,241,0.42)",g2:"rgba(34,211,238,0.32)"},sunset:{a:"#18070d",b:"#3a121f",g1:"rgba(251,146,60,0.44)",g2:"rgba(244,63,94,0.34)"},emerald:{a:"#031511",b:"#082e26",g1:"rgba(16,185,129,0.42)",g2:"rgba(45,212,191,0.32)"},velvet:{a:"#120519",b:"#2b0b36",g1:"rgba(217,70,239,0.42)",g2:"rgba(139,92,246,0.34)"},gold:{a:"#0c0904",b:"#221a0c",g1:"rgba(234,179,8,0.36)",g2:"rgba(254,240,138,0.24)"},romantic:{a:"#1d0814",b:"#3d1229",g1:"rgba(251,113,133,0.44)",g2:"rgba(253,164,175,0.36)"},aurora:{a:"#041226",b:"#0c2f44",g1:"rgba(56,189,248,0.42)",g2:"rgba(52,211,153,0.34)"},obsidian:{a:"#07080c",b:"#161924",g1:"rgba(148,163,184,0.28)",g2:"rgba(226,232,240,0.18)"},coral:{a:"#1a0908",b:"#3b1714",g1:"rgba(255,107,107,0.42)",g2:"rgba(255,190,11,0.28)"},glacial:{a:"#06131f",b:"#112d44",g1:"rgba(125,211,252,0.42)",g2:"rgba(196,181,253,0.28)"}};
+    const AUTHOR_NAME = "Satish Kala";
+    const FALLBACK_PLAYLIST_ID = "PL9TJb_bwDe463V_wrd3VomHlo0HVLDZ9B";
+    // Lock-screen / background playback ke liye yahan direct .mp3 / .m3u8 / .aac URLs daalein:
+    const TRACKS = [
+      // { title: "Song 1", artist: "Satish Kala", url: "https://example.com/song1.mp3", cover: "https://example.com/cover1.jpg" }
+    ];
+
+    const THEME_ORDER = ["cyber","sunset","emerald","velvet","gold","romantic","aurora","obsidian","coral","glacial"];
+    const THEME_PALETTES = {cyber:{a:"#060916",b:"#0f1734",g1:"rgba(99,102,241,0.42)",g2:"rgba(34,211,238,0.32)"},sunset:{a:"#18070d",b:"#3a121f",g1:"rgba(251,146,60,0.44)",g2:"rgba(244,63,94,0.34)"},emerald:{a:"#031511",b:"#082e26",g1:"rgba(16,185,129,0.42)",g2:"rgba(45,212,191,0.32)"},velvet:{a:"#120519",b:"#2b0b36",g1:"rgba(217,70,239,0.42)",g2:"rgba(139,92,246,0.34)"},gold:{a:"#0c0904",b:"#221a0c",g1:"rgba(234,179,8,0.36)",g2:"rgba(254,240,138,0.24)"},romantic:{a:"#1d0814",b:"#3d1229",g1:"rgba(251,113,133,0.44)",g2:"rgba(253,164,175,0.36)"},aurora:{a:"#041226",b:"#0c2f44",g1:"rgba(56,189,248,0.42)",g2:"rgba(52,211,153,0.34)"},obsidian:{a:"#07080c",b:"#161924",g1:"rgba(148,163,184,0.28)",g2:"rgba(226,232,240,0.18)"},coral:{a:"#1a0908",b:"#3b1714",g1:"rgba(255,107,107,0.42)",g2:"rgba(255,190,11,0.28)"},glacial:{a:"#06131f",b:"#112d44",g1:"rgba(125,211,252,0.42)",g2:"rgba(196,181,253,0.28)"}};
+
     const themeBtn=document.getElementById("theme-btn"),themePopover=document.getElementById("theme-popover"),closeThemeBtn=document.getElementById("close-theme-btn"),presetChips=document.querySelectorAll(".preset-chip"),autoChangeBtn=document.getElementById("auto-change-btn"),autoChangeIntervalSel=document.getElementById("auto-change-interval"),stageMorph=document.getElementById("stage-morph");
     let currentTheme="cyber",autoChangeEnabled=false,autoChangeTimer=null;
     function closeThemePopover(){themePopover.classList.remove("open");themeBtn.setAttribute("aria-expanded","false");}
@@ -136,48 +149,144 @@
     function startAutoChange(){clearInterval(autoChangeTimer);if(!autoChangeEnabled)return;const sec=Number(autoChangeIntervalSel.value)||60;autoChangeTimer=setInterval(()=>{const pool=THEME_ORDER.filter((t)=>t!==currentTheme);applyTheme(pool[Math.floor(Math.random()*pool.length)],true);},sec*1000);}
     autoChangeBtn.addEventListener("click",()=>{autoChangeEnabled=!autoChangeEnabled;autoChangeBtn.textContent=autoChangeEnabled?"ON":"OFF";autoChangeBtn.classList.toggle("active",autoChangeEnabled);startAutoChange();});
     autoChangeIntervalSel.addEventListener("change",()=>{if(autoChangeEnabled)startAutoChange();});
+
     const floaterLayer=document.getElementById("floater-layer"),floatChips=document.querySelectorAll(".float-chip");let activeShapes=["leaf","ring","orb"],floaters=[];
     function buildFloaters(){floaterLayer.innerHTML="";floaters=[];for(let i=0;i<18;i++){const shape=activeShapes[i%activeShapes.length],el=document.createElement("div");el.className=`floater f-${shape}`;const size=14+Math.random()*34;el.style.width=`${size}px`;el.style.height=`${size}px`;floaterLayer.appendChild(el);floaters.push({el,x:Math.random()*100,y:Math.random()*115-8,vy:0.022+Math.random()*0.028,driftMode:i%3===0?"straight":"lr",side:i%2===0?1:-1,phase:Math.random()*Math.PI*2,amp:24+Math.random()*38});}}
     floatChips.forEach((chip)=>chip.addEventListener("click",()=>{const s=chip.dataset.shape;if(activeShapes.includes(s)){if(activeShapes.length>1)activeShapes=activeShapes.filter((x)=>x!==s);}else activeShapes.push(s);floatChips.forEach((c)=>c.classList.toggle("active",activeShapes.includes(c.dataset.shape)));buildFloaters();}));
     buildFloaters();
-    const queueBtn=document.getElementById("queue-btn"),queueDrawer=document.getElementById("queue-drawer"),closeQueueBtn=document.getElementById("close-queue-btn"),queueList=document.getElementById("queue-list"),titleCache={};let playlistIds=[],currentIndex=0;
-    queueBtn.addEventListener("click",(e)=>{e.stopPropagation();const open=queueDrawer.classList.toggle("open");queueBtn.classList.toggle("active",open);renderQueueList();});
-    closeQueueBtn.addEventListener("click",()=>{queueDrawer.classList.remove("open");queueBtn.classList.remove("active");});
-    async function resolveVideoTitle(vid){if(!vid||titleCache[vid])return titleCache[vid];try{const res=await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${vid}&format=json`);if(res.ok){const j=await res.json();if(j.title){titleCache[vid]=j.title;return j.title;}}}catch(_){}return null;}
-    async function renderQueueList(){const ids=player?.getPlaylist?.()||playlistIds;if(ids?.length)playlistIds=ids;currentIndex=player?.getPlaylistIndex?.()??currentIndex;const curData=player?.getVideoData?.()||{};if(curData.video_id&&curData.title)titleCache[curData.video_id]=curData.title;queueList.innerHTML="";playlistIds.forEach((vid,idx)=>{const btn=document.createElement("button");btn.type="button";btn.className=`queue-item ${idx===currentIndex?"active":""}`;btn.textContent=titleCache[vid]||(idx===currentIndex&&curData.title?curData.title:"Loading song...");btn.addEventListener("click",()=>{currentIndex=idx;userPaused=false;if(player?.playVideoAt)player.playVideoAt(idx);else fallbackPlayVideo(vid);renderQueueList();});queueList.appendChild(btn);if(!titleCache[vid])resolveVideoTitle(vid).then((t)=>{if(t)btn.textContent=t;});});}
-    const volBtn=document.getElementById("vol-btn"),volFloatBox=document.getElementById("vol-float-box");let volHideTimer=null;
-    function resetVolAutoHide(){clearTimeout(volHideTimer);volHideTimer=setTimeout(()=>{volFloatBox.classList.remove("open");volBtn.classList.remove("active");},3000);}
-    volBtn.addEventListener("click",(e)=>{e.stopPropagation();const open=volFloatBox.classList.toggle("open");volBtn.classList.toggle("active",open);if(open)resetVolAutoHide();});
-    const keepAwakeBtn=document.getElementById("keep-awake-btn");let keepAwake=true,wakeLock=null,keepCtx=null,userPaused=false;
-    function unlockAudioKeepAlive(){try{if(!keepCtx){keepCtx=new(window.AudioContext||window.webkitAudioContext)();const osc=keepCtx.createOscillator(),gain=keepCtx.createGain();gain.gain.value=0.00001;osc.connect(gain);gain.connect(keepCtx.destination);osc.start();}if(keepCtx.state==="suspended")keepCtx.resume();}catch(_){}requestWakeLock();if(isReady&&!userPaused&&player?.getPlayerState?.()!==YT.PlayerState.PLAYING)player.playVideo?.();}
-    async function requestWakeLock(){if(!keepAwake||!("wakeLock" in navigator))return;try{wakeLock=await navigator.wakeLock.request("screen");}catch(_){}}
-    keepAwakeBtn.addEventListener("click",()=>{keepAwake=!keepAwake;keepAwakeBtn.classList.toggle("active",keepAwake);if(keepAwake)requestWakeLock();else if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null;}});
-    document.addEventListener("visibilitychange",()=>{if(keepAwake&&!userPaused&&isReady)setTimeout(()=>{if(player.getPlayerState?.()!==YT.PlayerState.PLAYING)player.playVideo?.();},300);});
-    document.addEventListener("pointerdown",(e)=>{unlockAudioKeepAlive();if(!themePopover.contains(e.target)&&!themeBtn.contains(e.target))closeThemePopover();if(!queueDrawer.contains(e.target)&&!queueBtn.contains(e.target)){queueDrawer.classList.remove("open");queueBtn.classList.remove("active");}if(!volFloatBox.contains(e.target)&&!volBtn.contains(e.target)){volFloatBox.classList.remove("open");volBtn.classList.remove("active");}});
-    let player=null,isReady=false,isSeeking=false,isPlaying=false,shuffleEnabled=true,sleepRemainingSec=0,sleepInterval=null,usingFallbackIframe=false;
-    const statusText=document.getElementById("status-text"),trackTitle=document.getElementById("track-title"),trackSub=document.getElementById("track-sub"),trackThumb=document.getElementById("track-thumbnail"),playBtn=document.getElementById("play-btn"),playIco=document.getElementById("play-ico"),prevBtn=document.getElementById("prev-btn"),nextBtn=document.getElementById("next-btn"),refreshBtn=document.getElementById("refresh-btn"),shuffleBtn=document.getElementById("shuffle-btn"),seekBar=document.getElementById("seek-bar"),seekThumb=document.getElementById("seek-thumb"),curTimeEl=document.getElementById("cur-time"),durTimeEl=document.getElementById("dur-time"),volumeBar=document.getElementById("volume-bar"),sleepSelect=document.getElementById("sleep-select"),timerControl=document.getElementById("timer-control"),timerDisplay=document.getElementById("timer-display"),ytHost=document.getElementById("yt-hidden-host");
+
+    const audio=document.getElementById("bg-audio"),ytHost=document.getElementById("yt-hidden-host");
+    const queueBtn=document.getElementById("queue-btn"),queueDrawer=document.getElementById("queue-drawer"),closeQueueBtn=document.getElementById("close-queue-btn"),queueList=document.getElementById("queue-list");
+    const statusText=document.getElementById("status-text"),trackTitle=document.getElementById("track-title"),trackSub=document.getElementById("track-sub"),trackThumb=document.getElementById("track-thumbnail");
+    const playBtn=document.getElementById("play-btn"),playIco=document.getElementById("play-ico"),prevBtn=document.getElementById("prev-btn"),nextBtn=document.getElementById("next-btn"),refreshBtn=document.getElementById("refresh-btn"),shuffleBtn=document.getElementById("shuffle-btn");
+    const seekBar=document.getElementById("seek-bar"),seekThumb=document.getElementById("seek-thumb"),curTimeEl=document.getElementById("cur-time"),durTimeEl=document.getElementById("dur-time");
+    const volumeBar=document.getElementById("volume-bar"),volBtn=document.getElementById("vol-btn"),volFloatBox=document.getElementById("vol-float-box");
+    const sleepSelect=document.getElementById("sleep-select"),timerControl=document.getElementById("timer-control"),timerDisplay=document.getElementById("timer-display"),keepAwakeBtn=document.getElementById("keep-awake-btn");
+
+    let currentIndex=0,isSeeking=false,isPlaying=false,shuffleEnabled=true,keepAwake=true,wakeLock=null,sleepInterval=null,volHideTimer=null;
+    const useDirectAudio = TRACKS.length > 0;
+
+    function formatTime(sec){sec=Math.max(0,Math.floor(sec||0));return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}`;}
     function setSeekThumb(pct){seekThumb.style.left=`${Math.max(0,Math.min(100,pct))}%`;}
     function setPlayIcon(playing){isPlaying=playing;playIco.innerHTML=playing?'<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>':'<path d="M8 5v14l11-7z"/>';}
-    function formatTime(sec){sec=Math.max(0,Math.floor(sec||0));return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}`;}
-    function mountFallbackIframe(vid=""){usingFallbackIframe=true;isReady=true;const src=vid?`https://www.youtube.com/embed/${vid}?list=${PLAYLIST_ID}&autoplay=1&playsinline=1&rel=0`:`https://www.youtube.com/embed/videoseries?list=${PLAYLIST_ID}&autoplay=1&playsinline=1&rel=0`;ytHost.innerHTML=`<iframe id="yt-fallback" src="${src}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;setPlayIcon(true);statusText.textContent="Playing";}
-    function fallbackPlayVideo(vid){mountFallbackIframe(vid);if(titleCache[vid])trackTitle.textContent=titleCache[vid];trackThumb.src=`https://i.ytimg.com/vi/${vid}/hqdefault.jpg`;}
-    function syncTrackMeta(){if(!player||!isReady||usingFallbackIframe)return;const d=player.getVideoData?.()||{},pl=player.getPlaylistData?.()||{};if(d.title){trackTitle.textContent=d.title;if(d.video_id)titleCache[d.video_id]=d.title;}trackSub.textContent=`Playlist Author: ${pl.author||d.author||"Satish Kala"}`;if(d.video_id)trackThumb.src=`https://i.ytimg.com/vi/${d.video_id}/hqdefault.jpg`;currentIndex=player.getPlaylistIndex?.()??currentIndex;if(queueDrawer.classList.contains("open"))renderQueueList();}
-    function shuffleAndPlayNow(){userPaused=false;if(isReady&&!usingFallbackIframe&&player?.getPlaylist){const ids=player.getPlaylist()||[];if(ids.length)playlistIds=ids;player.setShuffle?.(true);if(ids.length>1){const randIdx=Math.floor(Math.random()*ids.length);currentIndex=randIdx;player.playVideoAt?.(randIdx);}else player.nextVideo?.();player.playVideo?.();setPlayIcon(true);statusText.textContent="Playing";}else if(playlistIds.length>1)fallbackPlayVideo(playlistIds[Math.floor(Math.random()*playlistIds.length)]);else createPlayer();}
-    function createPlayer(){usingFallbackIframe=false;isReady=false;statusText.textContent="Starting";ytHost.innerHTML='<div id="player"></div>';if(!window.YT||!window.YT.Player){setTimeout(()=>{if(!isReady)mountFallbackIframe();},1800);return;}const fallbackTimeout=setTimeout(()=>{if(!isReady)mountFallbackIframe();},4500);player=new YT.Player("player",{height:"16",width:"16",playerVars:{listType:"playlist",list:PLAYLIST_ID,autoplay:1,playsinline:1,rel:0,disablekb:1,modestbranding:1,origin:window.location.origin},events:{onReady:()=>{clearTimeout(fallbackTimeout);isReady=true;player.setVolume(Number(volumeBar.value));player.setShuffle?.(shuffleEnabled);try{player.loadPlaylist?.({listType:"playlist",list:PLAYLIST_ID,index:0});}catch(_){}player.playVideo?.();setTimeout(()=>{const ids=player.getPlaylist?.()||[];if(ids.length)playlistIds=ids;if(shuffleEnabled&&ids.length>1)player.playVideoAt?.(Math.floor(Math.random()*ids.length));player.playVideo?.();},400);},onStateChange:(e)=>{if(e.data===YT.PlayerState.PLAYING){setPlayIcon(true);statusText.textContent="Playing";syncTrackMeta();}else if(e.data===YT.PlayerState.PAUSED){setPlayIcon(false);statusText.textContent="Paused";}else if(e.data===YT.PlayerState.BUFFERING){statusText.textContent="Buffering";}},onError:()=>{clearTimeout(fallbackTimeout);mountFallbackIframe();}}});}
-    window.onYouTubeIframeAPIReady=()=>createPlayer();
-    const apiScript=document.createElement("script");apiScript.src="https://www.youtube.com/iframe_api";apiScript.onerror=()=>mountFallbackIframe();document.head.appendChild(apiScript);
-    setTimeout(()=>{if(!isReady)createPlayer();},1200);
-    refreshBtn.addEventListener("click",shuffleAndPlayNow);
-    playBtn.addEventListener("click",()=>{if(!isReady||usingFallbackIframe){setPlayIcon(!isPlaying);return;}if(player.getPlayerState()===YT.PlayerState.PLAYING){userPaused=true;player.pauseVideo();}else{userPaused=false;player.playVideo();}});
-    prevBtn.addEventListener("click",()=>{if(isReady&&!usingFallbackIframe){userPaused=false;player.previousVideo();}});
-    nextBtn.addEventListener("click",()=>{if(isReady&&!usingFallbackIframe){userPaused=false;player.nextVideo();}});
-    shuffleBtn.addEventListener("click",()=>{shuffleEnabled=!shuffleEnabled;if(isReady&&!usingFallbackIframe&&player.setShuffle)player.setShuffle(shuffleEnabled);shuffleBtn.classList.toggle("active",shuffleEnabled);});
-    volumeBar.addEventListener("input",()=>{if(isReady&&!usingFallbackIframe)player.setVolume(Number(volumeBar.value));resetVolAutoHide();});
-    seekBar.addEventListener("input",()=>{isSeeking=true;setSeekThumb(Number(seekBar.value));});
-    seekBar.addEventListener("mousedown",()=>{isSeeking=true;});seekBar.addEventListener("touchstart",()=>{isSeeking=true;},{passive:true});
-    seekBar.addEventListener("change",()=>{if(isReady&&!usingFallbackIframe)player.seekTo((Number(seekBar.value)/100)*(player.getDuration()||0),true);isSeeking=false;});
-    sleepSelect.addEventListener("change",()=>{clearInterval(sleepInterval);const mins=Number(sleepSelect.value);if(!mins){sleepRemainingSec=0;timerDisplay.textContent="";timerControl.classList.remove("active-timer");return;}timerControl.classList.add("active-timer");sleepRemainingSec=mins*60;timerDisplay.textContent=formatTime(sleepRemainingSec);sleepInterval=setInterval(()=>{sleepRemainingSec-=1;timerDisplay.textContent=formatTime(sleepRemainingSec);if(sleepRemainingSec<=0){clearInterval(sleepInterval);timerDisplay.textContent="0:00";userPaused=true;setPlayIcon(false);if(isReady&&!usingFallbackIframe)player.pauseVideo();}},1000);});
-    setInterval(()=>{if(!isReady||usingFallbackIframe||isSeeking)return;const dur=player.getDuration()||0,cur=player.getCurrentTime()||0;durTimeEl.textContent=formatTime(dur);curTimeEl.textContent=formatTime(cur);if(dur>0){const pct=Math.round((cur/dur)*100);seekBar.value=String(pct);setSeekThumb(pct);}},500);
+
+    function syncMediaSession(t){
+      if(!("mediaSession" in navigator))return;
+      try{
+        navigator.mediaSession.metadata=new MediaMetadata({
+          title:t.title||"Satish Kala Lounge",
+          artist:t.artist||AUTHOR_NAME,
+          artwork:t.cover?[{src:t.cover,sizes:"512x512",type:"image/jpeg"}]:[]
+        });
+      }catch(_){}
+    }
+
+    function loadTrack(idx,autoplay=false){
+      if(!useDirectAudio){
+        ytHost.innerHTML=`<iframe width="16" height="16" src="https://www.youtube.com/embed/videoseries?list=${FALLBACK_PLAYLIST_ID}&autoplay=${autoplay?1:0}&playsinline=1&rel=0" allow="autoplay; encrypted-media"></iframe>`;
+        trackTitle.textContent="Add MP3/Stream URLs in TRACKS";
+        trackSub.textContent="YouTube embed cannot guarantee lock-screen audio";
+        statusText.textContent=autoplay?"Embed Active":"Ready";
+        setPlayIcon(autoplay);
+        return;
+      }
+      currentIndex=(idx+TRACKS.length)%TRACKS.length;
+      const t=TRACKS[currentIndex];
+      audio.src=t.url;
+      trackTitle.textContent=t.title||`Track ${currentIndex+1}`;
+      trackSub.textContent=`Author: ${t.artist||AUTHOR_NAME}`;
+      if(t.cover)trackThumb.src=t.cover;
+      syncMediaSession(t);
+      renderQueueList();
+      if(autoplay)audio.play().catch(()=>{});
+    }
+
+    function renderQueueList(){
+      queueList.innerHTML="";
+      if(!useDirectAudio){
+        const div=document.createElement("div");
+        div.className="queue-item";
+        div.textContent="TRACKS array is empty — add direct .mp3/.m3u8 links for lock-screen queue";
+        queueList.appendChild(div);
+        return;
+      }
+      TRACKS.forEach((t,i)=>{
+        const btn=document.createElement("button");
+        btn.type="button";
+        btn.className=`queue-item ${i===currentIndex?"active":""}`;
+        btn.textContent=`${i+1}. ${t.title} — ${t.artist||AUTHOR_NAME}`;
+        btn.addEventListener("click",()=>loadTrack(i,true));
+        queueList.appendChild(btn);
+      });
+    }
+
+    async function requestWakeLock(){
+      if(!keepAwake||!("wakeLock" in navigator))return;
+      try{wakeLock=await navigator.wakeLock.request("screen");}catch(_){}
+    }
+    keepAwakeBtn.addEventListener("click",()=>{keepAwake=!keepAwake;keepAwakeBtn.classList.toggle("active",keepAwake);if(keepAwake)requestWakeLock();else if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null;}});
+
+    function nextTrack(){
+      if(!useDirectAudio)return;
+      if(shuffleEnabled&&TRACKS.length>1){
+        let r=Math.floor(Math.random()*TRACKS.length);
+        if(r===currentIndex)r=(currentIndex+1)%TRACKS.length;
+        loadTrack(r,true);
+      }else loadTrack(currentIndex+1,true);
+    }
+
+    audio.volume=Number(volumeBar.value)/100;
+    audio.addEventListener("play",()=>{setPlayIcon(true);statusText.textContent="Playing";requestWakeLock();});
+    audio.addEventListener("pause",()=>{setPlayIcon(false);statusText.textContent="Paused";});
+    audio.addEventListener("ended",nextTrack);
+    audio.addEventListener("timeupdate",()=>{
+      if(isSeeking||!audio.duration)return;
+      const pct=(audio.currentTime/audio.duration)*100;
+      seekBar.value=String(pct);setSeekThumb(pct);
+      curTimeEl.textContent=formatTime(audio.currentTime);
+      durTimeEl.textContent=formatTime(audio.duration);
+    });
+
+    playBtn.addEventListener("click",()=>{
+      if(!useDirectAudio){loadTrack(0,!isPlaying);return;}
+      if(!audio.src)loadTrack(currentIndex,false);
+      if(audio.paused)audio.play().catch(()=>{});else audio.pause();
+    });
+    prevBtn.addEventListener("click",()=>loadTrack(currentIndex-1,true));
+    nextBtn.addEventListener("click",nextTrack);
+    refreshBtn.addEventListener("click",()=>loadTrack(Math.floor(Math.random()*Math.max(1,TRACKS.length)),true));
+    shuffleBtn.addEventListener("click",()=>{shuffleEnabled=!shuffleEnabled;shuffleBtn.classList.toggle("active",shuffleEnabled);});
+    volumeBar.addEventListener("input",()=>{audio.volume=Number(volumeBar.value)/100;clearTimeout(volHideTimer);volHideTimer=setTimeout(()=>{volFloatBox.classList.remove("open");volBtn.classList.remove("active");},3000);});
+    volBtn.addEventListener("click",(e)=>{e.stopPropagation();const open=volFloatBox.classList.toggle("open");volBtn.classList.toggle("active",open);});
+
+    seekBar.addEventListener("input",()=>{isSeeking=true;const pct=Number(seekBar.value);setSeekThumb(pct);if(audio.duration)curTimeEl.textContent=formatTime((pct/100)*audio.duration);});
+    seekBar.addEventListener("change",()=>{if(audio.duration)audio.currentTime=(Number(seekBar.value)/100)*audio.duration;isSeeking=false;});
+
+    sleepSelect.addEventListener("change",()=>{
+      clearInterval(sleepInterval);
+      const mins=Number(sleepSelect.value);
+      if(!mins){timerDisplay.textContent="";timerControl.classList.remove("active-timer");return;}
+      let rem=mins*60;timerControl.classList.add("active-timer");timerDisplay.textContent=formatTime(rem);
+      sleepInterval=setInterval(()=>{rem-=1;timerDisplay.textContent=formatTime(rem);if(rem<=0){clearInterval(sleepInterval);audio.pause();}},1000);
+    });
+
+    queueBtn.addEventListener("click",(e)=>{e.stopPropagation();const open=queueDrawer.classList.toggle("open");queueBtn.classList.toggle("active",open);renderQueueList();});
+    closeQueueBtn.addEventListener("click",()=>{queueDrawer.classList.remove("open");queueBtn.classList.remove("active");});
+    document.addEventListener("pointerdown",(e)=>{
+      if(!themePopover.contains(e.target)&&!themeBtn.contains(e.target))closeThemePopover();
+      if(!queueDrawer.contains(e.target)&&!queueBtn.contains(e.target)){queueDrawer.classList.remove("open");queueBtn.classList.remove("active");}
+      if(!volFloatBox.contains(e.target)&&!volBtn.contains(e.target)){volFloatBox.classList.remove("open");volBtn.classList.remove("active");}
+    });
+
+    if("mediaSession" in navigator){
+      navigator.mediaSession.setActionHandler("play",()=>audio.play().catch(()=>{}));
+      navigator.mediaSession.setActionHandler("pause",()=>audio.pause());
+      navigator.mediaSession.setActionHandler("previoustrack",()=>loadTrack(currentIndex-1,true));
+      navigator.mediaSession.setActionHandler("nexttrack",nextTrack);
+    }
+
+    renderQueueList();
+
     const canvas=document.getElementById("seek-canvas"),ctx=canvas.getContext("2d");
     function resizeCanvas(){const rect=canvas.parentElement.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=Math.max(1,Math.floor((rect.width-20)*dpr));canvas.height=Math.max(1,Math.floor(rect.height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);}
     window.addEventListener("resize",resizeCanvas);resizeCanvas();
